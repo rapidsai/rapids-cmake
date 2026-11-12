@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # cmake-format: on
 # =============================================================================
-cmake_minimum_required(VERSION 4.0)
+cmake_minimum_required(VERSION 4.3)
 set(CMAKE_CONFIGURATION_TYPES Debug)
 project(rapids-test-project LANGUAGES CXX)
 

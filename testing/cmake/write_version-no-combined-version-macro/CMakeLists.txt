@@ -6,7 +6,7 @@
 # =============================================================================
 include(${rapids-cmake-dir}/cmake/write_version_file.cmake)
 
-cmake_minimum_required(VERSION 4.0)
+cmake_minimum_required(VERSION 4.3)
 
 project(RandomProjectName VERSION 3.2.1 LANGUAGES NONE)
 rapids_cmake_write_version_file(no_combined.hpp PREFIX NO_COMBINED NO_COMBINED_VERSION_MACRO)
