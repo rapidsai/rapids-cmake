@@ -108,6 +108,6 @@ cmake --build --preset <preset-name>
 
 ## Requirements
 
-- CMake 4.0 or later
+- CMake 4.3 or later
 - CUDA Toolkit
 - C++17 compatible compiler

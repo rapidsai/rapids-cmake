@@ -6,7 +6,7 @@
 # =============================================================================
 include(${rapids-cmake-dir}/export/export.cmake)
 
-cmake_minimum_required(VERSION 4.0)
+cmake_minimum_required(VERSION 4.3)
 project(FakEProJecT LANGUAGES CXX VERSION 3.1.4)
 
 add_library(fakeLib INTERFACE)
@@ -22,7 +22,7 @@ rapids_export(BUILD FakEProJecT
 
 file(WRITE "${CMAKE_BINARY_DIR}/verify/CMakeLists.txt"
      [=[
-cmake_minimum_required(VERSION 4.0)
+cmake_minimum_required(VERSION 4.3)
 project(verify_build_targets LANGUAGES CXX)
 
 set(FakEProJecT_ROOT "${CMAKE_CURRENT_LIST_DIR}/../")

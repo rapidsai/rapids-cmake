@@ -8,7 +8,7 @@ include(${rapids-cmake-dir}/cpm/init.cmake)
 include(${rapids-cmake-dir}/cpm/find.cmake)
 include("${rapids-cmake-testing-dir}/utils/make_fake_package_config.cmake")
 
-cmake_minimum_required(VERSION 4.0)
+cmake_minimum_required(VERSION 4.3)
 project(rapids-cpm-global-targets-no-values LANGUAGES CXX)
 
 make_fake_package_config(FakeGlobalCpm FakeGlobalCpm::Core)

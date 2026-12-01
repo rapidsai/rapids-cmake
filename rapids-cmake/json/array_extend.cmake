@@ -31,10 +31,6 @@ Extend a JSON array with another JSON array.
 
 #]=======================================================================]
 function(rapids_json_array_extend out_var array values)
-  # TODO: Remove this version gate once we require 4.3
-  block(SCOPE_FOR POLICIES)
-  cmake_minimum_required(VERSION 4.3)
-
   string(JSON type TYPE "${array}")
   if(NOT type STREQUAL "ARRAY")
     message(FATAL_ERROR "array argument must be an array")
@@ -52,5 +48,4 @@ function(rapids_json_array_extend out_var array values)
     math(EXPR it "${it} + 1")
   endwhile()
   set(${out_var} "${array}" PARENT_SCOPE)
-  endblock()
 endfunction()

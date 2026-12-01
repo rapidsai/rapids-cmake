@@ -134,10 +134,6 @@ This function requires CMake 4.3 or newer.
 
 #]=======================================================================]
 function(rapids_json_compute_matrix_product out_var)
-  # TODO: Remove this version gate once we require 4.3
-  block(SCOPE_FOR POLICIES)
-  cmake_minimum_required(VERSION 4.3)
-
   include("${CMAKE_CURRENT_FUNCTION_LIST_DIR}/detail/compute_matrix_product_impl.cmake")
 
   set(options NO_WARN_USED NO_WARN_UNUSED)
@@ -177,5 +173,4 @@ function(rapids_json_compute_matrix_product out_var)
   endwhile()
 
   set(${out_var} "${result}" PARENT_SCOPE)
-  endblock()
 endfunction()

@@ -5,7 +5,7 @@
 # cmake-format: on
 # =============================================================================
 
-cmake_minimum_required(VERSION 4.0)
+cmake_minimum_required(VERSION 4.3)
 
 include(${rapids-cmake-dir}/cython-core/find_prefix_paths.cmake)
 
