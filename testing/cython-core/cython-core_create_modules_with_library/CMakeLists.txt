@@ -15,5 +15,5 @@ project(rapids_cython-create_modules LANGUAGES C CXX)
 rapids_cython_init()
 
 # Test that we can specify a (fake) library.
-add_library(rapids_cython_test_library test)
+add_library(rapids_cython_test_library INTERFACE)
 rapids_cython_create_modules(SOURCE_FILES test.pyx LINKED_LIBRARIES rapids_cython_test_library)
