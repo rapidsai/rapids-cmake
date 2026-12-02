@@ -110,6 +110,8 @@
           "GIT_REPOSITORY": "1",
           "GIT_TAG": "1",
           "GIT_SHALLOW": "1",
+          "URL": "+",
+          "URL_HASH": "1",
           "OPTIONS": "+",
           "PATCH_COMMAND": "1"
         }
