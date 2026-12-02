@@ -111,8 +111,6 @@ not affect the proper functioning of the algorithm, but will result in a
 warning unless the corresponding ``NO_WARN_USED`` or ``NO_WARN_UNUSED``
 argument is passed.
 
-This function requires CMake 4.3 or newer.
-
 ``out_var``
   Name of the variable in which to store the JSON list output.
 

@@ -121,18 +121,12 @@ Limitations
   members. It is not supported in the elements of ``LISTS`` and ``PATHS`` members, since
   they are returned as CMake lists.
 
-  This function requires CMake 4.3 or newer.
-
 #]=======================================================================]
 # rapids-pre-commit-hooks: enable[verify-hardcoded-version]
 
 # cmake-lint: disable=C0103,R0912,R0915
 function(rapids_json_parse _rapids_prefix)
   list(APPEND CMAKE_MESSAGE_CONTEXT "rapids.json.parse")
-
-  # TODO: Remove this version gate once we require 4.3
-  block(SCOPE_FOR POLICIES)
-  cmake_minimum_required(VERSION 4.3)
 
   set(_rapids_kinds VALUES LISTS PATHS OBJECTS)
 
@@ -244,5 +238,5 @@ function(rapids_json_parse _rapids_prefix)
       set(${_rapids_prefix}_${_rapids_key} "${_rapids_result}" PARENT_SCOPE)
     endforeach()
   endforeach()
-  endblock()
+
 endfunction()
