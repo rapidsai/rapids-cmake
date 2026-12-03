@@ -196,11 +196,13 @@ function(rapids_json_parse _rapids_prefix)
         continue()
       endif()
 
-      if(_rapids_kind STREQUAL "VALUES" OR _rapids_kind STREQUAL "OBJECTS")
-        if(_rapids_kind STREQUAL "OBJECTS" AND NOT _rapids_type STREQUAL "OBJECT")
-          message(FATAL_ERROR "rapids_json_parse requires '${_rapids_key}' to be an object")
+      if(_rapids_kind STREQUAL "VALUES")
+        if(_rapids_type MATCHES "^(ARRAY|OBJECT)$")
+          message(FATAL_ERROR "rapids_json_parse requires '${_rapids_key}' to be a leaf node")
         endif()
+
         string(JSON _rapids_result GET "${_rapids_json}" "${_rapids_key}")
+
       elseif(_rapids_kind STREQUAL "LISTS")
         if(NOT _rapids_type STREQUAL "ARRAY")
           message(FATAL_ERROR "rapids_json_parse requires '${_rapids_key}' to be an array")
@@ -240,6 +242,12 @@ function(rapids_json_parse _rapids_prefix)
         endif()
 
         list(TRANSFORM _rapids_result PREPEND "${_rapids_base}/" REGEX "^[^/]")
+
+      elseif(_rapids_kind STREQUAL "OBJECTS")
+        if(NOT _rapids_type STREQUAL "OBJECT")
+          message(FATAL_ERROR "rapids_json_parse requires '${_rapids_key}' to be an object")
+        endif()
+        string(JSON _rapids_result GET "${_rapids_json}" "${_rapids_key}")
       endif()
 
       set(${_rapids_prefix}_${_rapids_key} "${_rapids_result}" PARENT_SCOPE)
