@@ -27,7 +27,7 @@ Reads the list of source files from the JSON ``<file>`` and adds each one to
 
 ``JSON``
   Path to the JSON file that defines the sources. If relative, it is evaluated
-  relative to :cmake:variable:`CMAKE_CURRENT_LIST_DIR <cmake:variable:CMAKE_CURRENT_LIST_DIR>`.
+  relative to :cmake:variable:`CMAKE_CURRENT_SOURCE_DIR <cmake:variable:CMAKE_CURRENT_SOURCE_DIR>`.
 
 JSON file format
 ^^^^^^^^^^^^^^^^
@@ -82,9 +82,8 @@ function(rapids_cmake_target_sources target)
     )
   endif()
 
-  # Resolve relative to the caller's directory here, as `CMAKE_CURRENT_LIST_DIR` inside the nested
-  # rapids_json_parse call would refer to this file's directory
-  cmake_path(ABSOLUTE_PATH _RAPIDS_JSON BASE_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}" NORMALIZE)
+  # Resolve relative JSON input file paths to source directory
+  cmake_path(ABSOLUTE_PATH _RAPIDS_JSON BASE_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" NORMALIZE)
 
   include("${rapids-cmake-dir}/json/parse.cmake")
   rapids_json_parse(_rapids_json FILE "${_RAPIDS_JSON}" PATHS srcs)
