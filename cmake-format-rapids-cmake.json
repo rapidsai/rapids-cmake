@@ -71,6 +71,14 @@
           ]
         }
       },
+      "rapids_cmake_target_sources": {
+        "pargs": {
+          "nargs": 1
+        },
+        "kwargs": {
+          "JSON": 1
+        }
+      },
       "rapids_cmake_write_git_revision_file": {
         "pargs": {
           "nargs": 2
