@@ -65,6 +65,8 @@ after extracting it with :cmake:command:`string(JSON ... GET_RAW) <cmake:command
   Members that hold an array. The array is stored as a CMake list with an
   entry for each element of the array.
 
+  Only supports string, number, or boolean elements.
+
 ``PATHS``
   Members that hold a path, or an array of paths. A member that is neither a
   string nor an array is an error. The result is always a CMake list of
@@ -194,9 +196,11 @@ function(rapids_json_parse _rapids_prefix)
         continue()
       endif()
 
-      if(_rapids_kind STREQUAL "VALUES")
+      if(_rapids_kind STREQUAL "VALUES" OR _rapids_kind STREQUAL "OBJECTS")
+        if(_rapids_kind STREQUAL "OBJECTS" AND NOT _rapids_type STREQUAL "OBJECT")
+          message(FATAL_ERROR "rapids_json_parse requires '${_rapids_key}' to be an object")
+        endif()
         string(JSON _rapids_result GET "${_rapids_json}" "${_rapids_key}")
-
       elseif(_rapids_kind STREQUAL "LISTS")
         if(NOT _rapids_type STREQUAL "ARRAY")
           message(FATAL_ERROR "rapids_json_parse requires '${_rapids_key}' to be an array")
@@ -205,6 +209,12 @@ function(rapids_json_parse _rapids_prefix)
         rapids_json_array_split(_rapids_items "${_rapids_json}" "${_rapids_key}")
         set(_rapids_result)
         foreach(_rapids_item IN LISTS _rapids_items)
+          string(JSON _rapids_item_type TYPE "${_rapids_item}")
+          if(NOT (_rapids_item_type STREQUAL "STRING" OR _rapids_item_type STREQUAL "NUMBER"
+                  OR _rapids_item_type STREQUAL "BOOLEAN"))
+            message(FATAL_ERROR "rapids_json_parse requires all items of '${_rapids_key}' to be a string, number, or boolean"
+            )
+          endif()
           string(JSON _rapids_value GET "${_rapids_item}")
           list(APPEND _rapids_result "${_rapids_value}")
         endforeach()
@@ -230,12 +240,6 @@ function(rapids_json_parse _rapids_prefix)
         endif()
 
         list(TRANSFORM _rapids_result PREPEND "${_rapids_base}/" REGEX "^[^/]")
-
-      elseif(_rapids_kind STREQUAL "OBJECTS")
-        if(NOT _rapids_type STREQUAL "OBJECT")
-          message(FATAL_ERROR "rapids_json_parse requires '${_rapids_key}' to be an object")
-        endif()
-        string(JSON _rapids_result GET "${_rapids_json}" "${_rapids_key}")
       endif()
 
       set(${_rapids_prefix}_${_rapids_key} "${_rapids_result}" PARENT_SCOPE)
