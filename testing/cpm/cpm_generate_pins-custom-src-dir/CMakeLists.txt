@@ -7,6 +7,11 @@
 cmake_minimum_required(VERSION 4.3)
 project(rapids-test-project LANGUAGES CXX)
 
+# Third-party projects (e.g. googletest) trigger author diagnostics that we can't fix
+if(COMMAND cmake_diagnostic)
+  cmake_diagnostic(DEMOTE CMD_AUTHOR WARN)
+endif()
+
 include(${rapids-cmake-dir}/cpm/init.cmake)
 include(${rapids-cmake-dir}/cpm/generate_pinned_versions.cmake)
 include(${rapids-cmake-dir}/cpm/find.cmake)
