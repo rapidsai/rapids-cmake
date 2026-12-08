@@ -115,7 +115,9 @@ dependencies:
       - output_types: conda
         packages:
           - cuda-cupti-dev
+          - cuda-nvrtc-dev
           - cuda-profiler-api
+          - libnvjitlink-dev
   docs:
     common:
       - output_types: [conda]
