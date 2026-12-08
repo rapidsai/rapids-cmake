@@ -113,8 +113,15 @@ add_cmake_config_test(cpm_cccl-package-redirect.cmake)
 add_cmake_config_test(cpm_cuco-simple.cmake)
 add_cmake_config_test(cpm_cuco-export.cmake)
 
-add_cmake_config_test(cpm_rtcx-simple.cmake)
-add_cmake_config_test(cpm_rtcx-export.cmake)
+# librtcx requires CUDAToolkit 12.9 or newer
+find_package(CUDAToolkit QUIET)
+if(CUDAToolkit_FOUND AND CUDAToolkit_VERSION VERSION_GREATER_EQUAL 12.9)
+  add_cmake_config_test(cpm_rtcx-simple.cmake)
+  add_cmake_config_test(cpm_rtcx-export.cmake)
+else()
+  add_cmake_config_test(cpm_rtcx-simple.cmake SHOULD_FAIL "CUDAToolkit")
+  add_cmake_config_test(cpm_rtcx-export.cmake SHOULD_FAIL "CUDAToolkit")
+endif()
 
 add_cmake_config_test(cpm_gbench-export.cmake)
 add_cmake_config_test(cpm_gbench-simple.cmake)
