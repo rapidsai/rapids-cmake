@@ -11,3 +11,4 @@
    /packages/rapids_cpm_nvbench
    /packages/rapids_cpm_nvtx3
    /packages/rapids_cpm_rmm
+   /packages/rapids_cpm_rtcx

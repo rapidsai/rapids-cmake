@@ -21,6 +21,11 @@
       "url": "https://github.com/NVIDIA/cuCollections/archive/9f69f1f17c1c45a2dc4038c29a26dc42dee9847f.tar.gz",
       "url_hash": "SHA256=16e015751eb4a7e7d7c1fa784f0e162395bfaafff89767eae5df393e6bd3d85d"
     },
+    "rtcx": {
+      "version": "0.2.0",
+      "url": "https://github.com/rapidsai/librtcx/archive/d3e85e2801f72893de8f789674aa3eacf1f55878.tar.gz",
+      "url_hash": "SHA256=71403a379f56bf050be81a3bebf72f521fe3813053b1c81862153938928481b3"
+    },
     "rapids_logger": {
       "version": "0.3.0",
       "url": "https://github.com/rapidsai/rapids-logger/archive/1124de618517654cce3636d69d022ee76e9df4b0.tar.gz",

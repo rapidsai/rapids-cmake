@@ -113,6 +113,9 @@ add_cmake_config_test(cpm_cccl-package-redirect.cmake)
 add_cmake_config_test(cpm_cuco-simple.cmake)
 add_cmake_config_test(cpm_cuco-export.cmake)
 
+add_cmake_config_test(cpm_rtcx-simple.cmake)
+add_cmake_config_test(cpm_rtcx-export.cmake)
+
 add_cmake_config_test(cpm_gbench-export.cmake)
 add_cmake_config_test(cpm_gbench-simple.cmake)
 add_cmake_config_test(cpm_gbench-explicit-static.cmake)
