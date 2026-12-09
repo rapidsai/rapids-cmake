@@ -12,13 +12,13 @@ include(${rapids-cmake-dir}/cpm/init.cmake)
 
 include(${rapids-cmake-dir}/cpm/cccl.cmake)
 include(${rapids-cmake-dir}/cpm/cuco.cmake)
-include(${rapids-cmake-dir}/cpm/rtcx.cmake)
 include(${rapids-cmake-dir}/cpm/gbench.cmake)
 include(${rapids-cmake-dir}/cpm/gtest.cmake)
-include(${rapids-cmake-dir}/cpm/rapids_logger.cmake)
 include(${rapids-cmake-dir}/cpm/nvbench.cmake)
 include(${rapids-cmake-dir}/cpm/nvtx3.cmake)
+include(${rapids-cmake-dir}/cpm/rapids_logger.cmake)
 include(${rapids-cmake-dir}/cpm/rmm.cmake)
+include(${rapids-cmake-dir}/cpm/rtcx.cmake)
 
 rapids_cpm_init(GENERATE_PINNED_VERSIONS)
 
