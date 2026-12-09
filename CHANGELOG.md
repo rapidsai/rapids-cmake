@@ -1,3 +1,29 @@
+# rapids-cmake 26.12.00 (9 Dec 2026)
+
+### 🐛 Bug Fixes
+* Forward-merge release/26.10 into main by @msarahan in https://github.com/rapidsai/rapids-cmake/pull/1094
+* Don't write bytecode when discovering CMake prefix paths by @betatim in https://github.com/rapidsai/rapids-cmake/pull/1106
+* Don't write `find_package` redirects for `DOWNLOAD_ONLY` packages by @bdice in https://github.com/rapidsai/rapids-cmake/pull/1114
+* Avoid CMake 4.5 CUDA target export incompatibility by @vyasr in https://github.com/rapidsai/rapids-cmake/pull/1119
+### 🛠️ Improvements
+* RM unused version-map parameter from GHA workflows by @josephine-wolf-oberholtzer in https://github.com/rapidsai/rapids-cmake/pull/1090
+* Use new `verify-dependencies` hook from pre-commit-hooks by @KyleFromNVIDIA in https://github.com/rapidsai/rapids-cmake/pull/1092
+* Update CCCL to 3.6.0 pre-release by @bdice in https://github.com/rapidsai/rapids-cmake/pull/1097
+* X-ORG-410: Integrate archived docs into version switcher by @josephine-wolf-oberholtzer in https://github.com/rapidsai/rapids-cmake/pull/1098
+* Seed pre-commit cache from main builds by @bdice in https://github.com/rapidsai/rapids-cmake/pull/1100
+* Drop Python 3.11 support by @jameslamb in https://github.com/rapidsai/rapids-cmake/pull/1103
+* Remove CI telemetry setup and reporting by @msarahan in https://github.com/rapidsai/rapids-cmake/pull/1104
+* Build and test with CUDA 13.4.3 by @jameslamb in https://github.com/rapidsai/rapids-cmake/pull/1107
+* ci: Revert matrix_type overrides in for CUDA 13.4 by @jameslamb in https://github.com/rapidsai/rapids-cmake/pull/1108
+* Update CCCL to 3.6.0-rc0 by @bdice in https://github.com/rapidsai/rapids-cmake/pull/1109
+* Update CCCL to latest branch/3.6.x by @bdice in https://github.com/rapidsai/rapids-cmake/pull/1117
+* Update cuCollections to 9f69f1f by @bdice in https://github.com/rapidsai/rapids-cmake/pull/1134
+
+## New Contributors
+* @betatim made their first contribution in https://github.com/rapidsai/rapids-cmake/pull/1106
+
+**Full Changelog**: https://github.com/rapidsai/rapids-cmake/compare/v26.12.00a...release/26.12
+
 # rapids-cmake 26.10.00 (7 Oct 2026)
 
 ### 🐛 Bug Fixes
