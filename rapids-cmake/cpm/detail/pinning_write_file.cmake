@@ -39,7 +39,28 @@ function(rapids_cpm_pinning_extract_source_git_info package git_url_var git_sha_
   set(source_dir "${CPM_PACKAGE_${package}_SOURCE_DIR}")
   set(_RAPIDS_URL)
   set(_RAPIDS_SHA)
+
+  # Only query git when the source directory is the root of its own checkout. Otherwise git walks up
+  # to an enclosing repository ( e.g. a tarball extracted into a build tree that lives inside the
+  # consuming project's checkout ) and reports that repository's url and sha1.
+  set(is_git_checkout FALSE)
   if(EXISTS "${source_dir}")
+    execute_process(COMMAND ${GIT_EXECUTABLE} rev-parse --show-toplevel
+                    WORKING_DIRECTORY ${source_dir}
+                    RESULT_VARIABLE git_result
+                    ERROR_QUIET
+                    OUTPUT_VARIABLE git_toplevel
+                    OUTPUT_STRIP_TRAILING_WHITESPACE)
+    if(git_result EQUAL 0)
+      get_filename_component(real_source_dir "${source_dir}" REALPATH)
+      get_filename_component(git_toplevel "${git_toplevel}" REALPATH)
+      if(git_toplevel STREQUAL real_source_dir)
+        set(is_git_checkout TRUE)
+      endif()
+    endif()
+  endif()
+
+  if(is_git_checkout)
     execute_process(COMMAND ${GIT_EXECUTABLE} ls-remote --get-url
                     WORKING_DIRECTORY ${source_dir}
                     ERROR_QUIET
@@ -255,7 +276,9 @@ Parameters:
 
 ``json_var``
     Variable name to write the generated json object to in the callers
-    scope.
+    scope. Set to an empty string when the package can't be pinned: it has
+    no rapids-cmake json entry, wasn't fetched by `rapids_cpm_find` from a
+    `URL` with a `URL_HASH`, and its source directory isn't a git checkout.
 
 #]=======================================================================]
 # cmake-lint: disable=R0912,R0915,E1120
@@ -293,6 +316,15 @@ function(rapids_cpm_pinning_add_json_entry package_name json_var)
   if(NOT no_url AND NOT no_url_hash)
     set(is_url_mode TRUE)
   endif()
+  # Packages without any rapids-cmake json entry that `rapids_cpm_find` fetched from a tarball are
+  # pinned by the `URL` and `URL_HASH` they were fetched with
+  if(NOT is_url_mode AND NOT (json_data OR override_json_data))
+    get_property(url_value GLOBAL PROPERTY rapids_cmake_${package_name}_URL)
+    get_property(url_hash_value GLOBAL PROPERTY rapids_cmake_${package_name}_URL_HASH)
+    if(url_value AND url_hash_value)
+      set(is_url_mode TRUE)
+    endif()
+  endif()
 
   rapids_cpm_pinning_extract_source_subdir(${package} source_subdir)
   if(source_subdir)
@@ -324,6 +356,11 @@ function(rapids_cpm_pinning_add_json_entry package_name json_var)
     endif()
 
     rapids_cpm_pinning_extract_source_git_info(${package} git_url git_sha ${baseline_arg})
+    if(NOT (git_url AND git_sha) AND NOT (json_data OR override_json_data))
+      # Not a git checkout and no json entry to fall back on, so there is nothing to pin
+      set(${json_var} "" PARENT_SCOPE)
+      return()
+    endif()
     if(git_url)
       string(CONFIGURE [=["git_url": "${git_url}",]=] url_string)
     endif()
@@ -410,9 +447,6 @@ function(rapids_cpm_pinning_write_file)
 ]=])
 
   # initial pass to remove any packages that aren't checked out by source or an existing json entry.
-  #
-  # By doing this as an initial pass it makes the logic around `last_package` and trailing comma's
-  # significantly easier
   set(packages)
   set(ignored_packages)
   foreach(package IN LISTS CPM_PACKAGES)
@@ -433,29 +467,20 @@ function(rapids_cpm_pinning_write_file)
     list(APPEND packages ${package})
   endforeach()
 
-  list(POP_BACK packages last_package)
-  foreach(package IN LISTS packages last_package)
-    # Clear variables so we don't re-use them between packages when one package doesn't have a git
-    # url or sha
-    set(git_url)
-    set(git_sha)
-    set(not_last_package TRUE)
-    if(package STREQUAL last_package)
-      set(not_last_package FALSE)
-    endif()
+  set(unpinned_packages)
+  set(separator "")
+  foreach(package IN LISTS packages)
     rapids_cpm_pinning_add_json_entry(${package} _rapids_entry)
-    if(not_last_package)
-      string(APPEND _rapids_entry [=[,
-]=])
+    if(_rapids_entry)
+      string(APPEND _rapids_json "${separator}${_rapids_entry}")
+      set(separator ",\n")
     else()
-      string(APPEND _rapids_entry [=[
-]=])
+      list(APPEND unpinned_packages ${package})
     endif()
-    string(APPEND _rapids_json "${_rapids_entry}")
   endforeach()
 
   # Add closing braces
-  string(APPEND _rapids_json [=[}}}]=])
+  string(APPEND _rapids_json "\n}}}")
 
   # We extract everything out of the fake `root` element so that we get a pretty JSON format from
   # CMake.
@@ -471,6 +496,12 @@ function(rapids_cpm_pinning_write_file)
   if(ignored_packages)
     set(message_extra_info
         "The following packages resolved to system installed versions: ${ignored_packages}. If you need those pinned to an explicit version please set `CPM_DOWNLOAD_ALL` and re-generate."
+    )
+  endif()
+  if(unpinned_packages)
+    string(APPEND
+           message_extra_info
+           " The following packages have no git checkout or `URL_HASH` to pin and were omitted: ${unpinned_packages}."
     )
   endif()
 
