@@ -203,6 +203,15 @@ function(rapids_cpm_find name version)
     set_property(GLOBAL PROPERTY rapids_cmake_${name}_SOURCE_SUBDIR "${_RAPIDS_SOURCE_SUBDIR}")
   endif()
 
+  # Store tarball fetch details in properties that `pinning_write_file` can query, since a tarball
+  # has no git sha1 to pin. The first declaration wins, matching FetchContent.
+  cmake_parse_arguments(_rapids_fetch "" "URL;URL_HASH" "" ${_RAPIDS_UNPARSED_ARGUMENTS})
+  get_property(url_recorded GLOBAL PROPERTY rapids_cmake_${name}_URL SET)
+  if(_rapids_fetch_URL AND NOT url_recorded AND NOT CPM_${name}_SOURCE)
+    set_property(GLOBAL PROPERTY rapids_cmake_${name}_URL "${_rapids_fetch_URL}")
+    set_property(GLOBAL PROPERTY rapids_cmake_${name}_URL_HASH "${_rapids_fetch_URL_HASH}")
+  endif()
+
   if(_RAPIDS_GLOBAL_TARGETS_PROVIDED)
     set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL TRUE)
   endif()

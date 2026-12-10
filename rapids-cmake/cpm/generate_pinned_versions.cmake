@@ -1,6 +1,6 @@
 # =============================================================================
 # cmake-format: off
-# SPDX-FileCopyrightText: Copyright (c) 2024-2026, NVIDIA CORPORATION.
+# SPDX-FileCopyrightText: Copyright (c) 2024-2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 # cmake-format: on
 # =============================================================================
@@ -50,6 +50,22 @@ The generated json file will have the following entries for each package:
     "git_shallow": false,
     "always_download": true
   }
+
+Packages fetched from a tarball, either through a rapids-cmake json ``url`` entry
+or a :cmake:command:`rapids_cpm_find` call with ``URL`` and ``URL_HASH``, are
+pinned by that url and hash instead:
+
+.. code-block:: json
+
+  {
+    "version": "<CPM_PACKAGE_<package_name>_VERSION>",
+    "url": "<url>",
+    "url_hash": "<url_hash>",
+    "always_download": true
+  }
+
+Packages that have neither a git checkout, a tarball hash, nor a rapids-cmake json
+entry are omitted.
 
 
 If the original package (or override) also had any `patches`
