@@ -1,6 +1,6 @@
 # =============================================================================
 # cmake-format: off
-# SPDX-FileCopyrightText: Copyright (c) 2024-2026, NVIDIA CORPORATION.
+# SPDX-FileCopyrightText: Copyright (c) 2024-2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 # cmake-format: on
 # =============================================================================
@@ -276,9 +276,7 @@ Parameters:
 
 ``json_var``
     Variable name to write the generated json object to in the callers
-    scope. Set to an empty string when the package can't be pinned: it has
-    no rapids-cmake json entry, wasn't fetched by `rapids_cpm_find` from a
-    `URL` with a `URL_HASH`, and its source directory isn't a git checkout.
+    scope. Set to an empty string when the package can't be pinned.
 
 #]=======================================================================]
 # cmake-lint: disable=R0912,R0915,E1120
@@ -309,21 +307,25 @@ function(rapids_cpm_pinning_add_json_entry package_name json_var)
       string(JSON url_value ERROR_VARIABLE no_url GET "${json_data}" url)
       string(JSON url_hash_value ERROR_VARIABLE no_url_hash GET "${json_data}" url_hash)
     endif()
-  else()
+  elseif(json_data)
     string(JSON url_value ERROR_VARIABLE no_url GET "${json_data}" url)
     string(JSON url_hash_value ERROR_VARIABLE no_url_hash GET "${json_data}" url_hash)
+  else()
+    # No rapids-cmake json entry. Use the `URL` and `URL_HASH` that `rapids_cpm_find` recorded when
+    # it fetched the package from a tarball.
+    get_property(url_value GLOBAL PROPERTY rapids_cmake_${package_name}_URL)
+    get_property(url_hash_value GLOBAL PROPERTY rapids_cmake_${package_name}_URL_HASH)
+    set(no_url TRUE)
+    if(url_value)
+      set(no_url FALSE)
+    endif()
+    set(no_url_hash TRUE)
+    if(url_hash_value)
+      set(no_url_hash FALSE)
+    endif()
   endif()
   if(NOT no_url AND NOT no_url_hash)
     set(is_url_mode TRUE)
-  endif()
-  # Packages without any rapids-cmake json entry that `rapids_cpm_find` fetched from a tarball are
-  # pinned by the `URL` and `URL_HASH` they were fetched with
-  if(NOT is_url_mode AND NOT (json_data OR override_json_data))
-    get_property(url_value GLOBAL PROPERTY rapids_cmake_${package_name}_URL)
-    get_property(url_hash_value GLOBAL PROPERTY rapids_cmake_${package_name}_URL_HASH)
-    if(url_value AND url_hash_value)
-      set(is_url_mode TRUE)
-    endif()
   endif()
 
   rapids_cpm_pinning_extract_source_subdir(${package} source_subdir)
@@ -356,7 +358,15 @@ function(rapids_cpm_pinning_add_json_entry package_name json_var)
     endif()
 
     rapids_cpm_pinning_extract_source_git_info(${package} git_url git_sha ${baseline_arg})
-    if(NOT (git_url AND git_sha) AND NOT (json_data OR override_json_data))
+    set(have_git_info FALSE)
+    if(git_url AND git_sha)
+      set(have_git_info TRUE)
+    endif()
+    set(have_json_entry FALSE)
+    if(json_data OR override_json_data)
+      set(have_json_entry TRUE)
+    endif()
+    if(NOT (have_git_info OR have_json_entry))
       # Not a git checkout and no json entry to fall back on, so there is nothing to pin
       set(${json_var} "" PARENT_SCOPE)
       return()

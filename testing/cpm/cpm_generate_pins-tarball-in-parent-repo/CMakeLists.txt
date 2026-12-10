@@ -14,14 +14,18 @@ include(${rapids-cmake-dir}/cpm/generate_pinned_versions.cmake)
 # Make the build tree a git repository with a remote and a commit, so that git queries made from a
 # tarball extracted into it would report this repository instead of failing
 find_package(Git REQUIRED)
-foreach(git_args IN
-        ITEMS "init;-q"
-              "config;remote.origin.url;https://example.com/parent.git"
-              "-c;user.name=rapids;-c;user.email=rapids@example.com;-c;commit.gpgsign=false;commit;-q;--allow-empty;-m;parent"
-)
-  execute_process(COMMAND ${GIT_EXECUTABLE} ${git_args}
-                  WORKING_DIRECTORY ${CMAKE_BINARY_DIR} COMMAND_ERROR_IS_FATAL ANY)
-endforeach()
+# cmake-format: off
+execute_process(COMMAND ${GIT_EXECUTABLE} init -q
+                WORKING_DIRECTORY ${CMAKE_BINARY_DIR} COMMAND_ERROR_IS_FATAL ANY)
+execute_process(COMMAND ${GIT_EXECUTABLE} config remote.origin.url https://example.com/parent.git
+                WORKING_DIRECTORY ${CMAKE_BINARY_DIR} COMMAND_ERROR_IS_FATAL ANY)
+execute_process(COMMAND ${GIT_EXECUTABLE}
+                        -c user.name=rapids
+                        -c user.email=rapids@example.com
+                        -c commit.gpgsign=false
+                        commit -q --allow-empty -m parent
+                WORKING_DIRECTORY ${CMAKE_BINARY_DIR} COMMAND_ERROR_IS_FATAL ANY)
+# cmake-format: on
 
 rapids_cpm_init()
 rapids_cpm_generate_pinned_versions(OUTPUT "${CMAKE_BINARY_DIR}/output_pinned_versions.json")
