@@ -6,10 +6,6 @@
 # =============================================================================
 add_cmake_config_test(rapids-cpm.cmake)
 
-# Do to https://github.com/rapidsai/rapids-cmake/issues/680 we need to suppress dev warning as
-# errors for all the rapids_cpm tests
-set(RAPIDS_TEST_DISABLE_DEV_ERRORS ON)
-
 add_cmake_config_test(cpm_find-add-pkg-source)
 add_cmake_config_test(cpm_find-and-find_package)
 add_cmake_config_test(cpm_find-build-patch)
