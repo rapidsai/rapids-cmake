@@ -28,9 +28,32 @@ jobs:
       contents: read
   conda-cpp-tests:
     secrets: inherit # zizmor: ignore[secrets-inherit]
-    uses: ./.github/workflows/test.yaml
+    uses: rapidsai/shared-workflows/.github/workflows/conda-cpp-tests.yaml@main
     with:
       build_type: pull-request
+      script: ci/test_cpp.sh
+      matrix_type: pull-request
+      # RMM tracks a branch and the spdlog example applies a local patch.
+      cache-paths: |
+        build/cache/*
+        !build/cache/rmm
+        !build/cache/spdlog
+      cache-key-prefix: cpm-sources
+      cache-key-matrix-fields: OS
+      cache-key-files: |
+        VERSION
+        RAPIDS_BRANCH
+        rapids-cmake/rapids-version.cmake
+        rapids-cmake/cpm/versions.json
+        rapids-cmake/cpm/*.cmake
+        testing/utils/setup_cpm_cache.cmake
+        testing/utils/fill_cache/CMakeLists.txt
+        testing/cpm/cpm_find-download-only-no-redirect.cmake
+        testing/cpm/cpm_generate_pins-*/CMakeLists.txt
+        testing/cpm/cpm_package_override-source-subdir.cmake
+        examples/export-feature/CMakeLists.txt
+        examples/thirdparty-dependencies/cmake/thirdparty/fmt_version.json
+      cache-read-only: true
     permissions:
       actions: read
       contents: read
