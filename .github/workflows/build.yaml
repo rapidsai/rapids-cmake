@@ -47,7 +47,6 @@ jobs:
       enable_check_version_against_tag: false
   docs-build:
     if: github.ref_type == 'branch'
-    secrets: inherit # zizmor: ignore[secrets-inherit]
     uses: rapidsai/shared-workflows/.github/workflows/custom-job.yaml@main
     with:
       arch: "amd64"
