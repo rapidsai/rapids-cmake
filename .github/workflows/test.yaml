@@ -42,7 +42,7 @@ jobs:
         build/cache/*
         !build/cache/rmm
         !build/cache/spdlog
-      cache-key-prefix: cpm-sources
+      cache-key-prefix: cpm-pilot-${{ github.run_id }}
       cache-key-matrix-fields: OS
       cache-key-files: |
         VERSION
@@ -57,9 +57,7 @@ jobs:
         testing/cpm/cpm_package_override-source-subdir.cmake
         examples/export-feature/CMakeLists.txt
         examples/thirdparty-dependencies/cmake/thirdparty/fmt_version.json
-      cache-read-only: >-
-        ${{ github.ref != 'refs/heads/main' || inputs.branch != 'main' ||
-            inputs.build_type != 'nightly' || inputs.sha != github.sha }}
+      cache-read-only: ${{ !startsWith(github.ref, 'refs/heads/pull-request/') || github.run_attempt != '1' }}
     permissions:
       actions: read
       contents: read
