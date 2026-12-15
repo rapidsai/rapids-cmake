@@ -6,6 +6,8 @@
 # =============================================================================
 
 function(setup_cpm_cache)
+  # The PR and nightly workflows cache build/cache. Keep the CPM bootstrap script and CMake build
+  # files outside that directory.
   set(CPM_SOURCE_CACHE "${CMAKE_BINARY_DIR}")
   cmake_path(APPEND_STRING CPM_SOURCE_CACHE "/cache")
 
