@@ -1,6 +1,6 @@
 # =============================================================================
 # cmake-format: off
-# SPDX-FileCopyrightText: Copyright (c) 2021-2025, NVIDIA CORPORATION.
+# SPDX-FileCopyrightText: Copyright (c) 2021-2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 # cmake-format: on
 # =============================================================================
@@ -9,10 +9,9 @@ function(setup_cpm_cache)
   set(CPM_SOURCE_CACHE "${CMAKE_BINARY_DIR}")
   cmake_path(APPEND_STRING CPM_SOURCE_CACHE "/cache")
 
-  set(CPM_DOWNLOAD_LOCATION "${CPM_SOURCE_CACHE}/CPM.cmake")
-
   set(src_dir "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/fill_cache/")
-  set(build_dir "${CPM_SOURCE_CACHE}")
+  set(build_dir "${CMAKE_BINARY_DIR}/fill_cache")
+  set(CPM_DOWNLOAD_LOCATION "${build_dir}/CPM.cmake")
 
   # download all pre-configured rapids-cmake packages
   execute_process(COMMAND ${CMAKE_COMMAND} -Drapids-cmake-dir=${PROJECT_SOURCE_DIR}/../rapids-cmake
