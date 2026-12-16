@@ -8,6 +8,10 @@
 cmake_minimum_required(VERSION 4.3 FATAL_ERROR)
 project(rapids-cmake-testing LANGUAGES NONE)
 
+option(RAPIDS_TEST_NINJA "Run tests with the Ninja generator" ON)
+option(RAPIDS_TEST_NINJA_MULTI "Run tests with the Ninja Multi-Config generator" ON)
+option(RAPIDS_TEST_MAKEFILE "Run tests with the Unix Makefiles generator" ON)
+
 enable_testing()
 include(utils/cmake_config_test.cmake)
 include(utils/cmake_ctest_test.cmake)

@@ -31,7 +31,7 @@ jobs:
     uses: rapidsai/shared-workflows/.github/workflows/conda-cpp-tests.yaml@main
     with:
       build_type: pull-request
-      script: ci/test_cpp.sh
+      script: ci/test_cpp.sh --makefile --ninja --ninja-multi
       matrix_type: pull-request
     permissions:
       actions: read
