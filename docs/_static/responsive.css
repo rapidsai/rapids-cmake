@@ -1,0 +1,52 @@
+/* SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved. */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+@media (max-width: 599px) {
+    /* Leave room for the title and both sidebar toggles on narrow screens. */
+    .bd-header .bd-header__inner {
+        gap: 0.25rem;
+        padding-inline: 0.25rem;
+    }
+
+    .bd-header button.sidebar-toggle {
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+
+    .bd-header .navbar-header-items__start {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .bd-header .navbar-header-items__start .navbar-item {
+        min-width: 0;
+    }
+
+    .bd-header .navbar-brand {
+        font-size: 1rem;
+        height: auto;
+        line-height: 1.1;
+        max-height: none;
+        min-height: var(--pst-header-height);
+        white-space: normal;
+        width: 100%;
+    }
+
+    .bd-header .logo__title {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Cap the rem-based sidebar widths while the sidebars are docked. */
+@media (min-width: 992px) {
+    .bd-sidebar-primary {
+        min-width: min(var(--pst-sidebar-secondary), 30%);
+    }
+}
+
+@media (min-width: 1200px) {
+    .bd-sidebar-secondary {
+        min-width: min(var(--pst-sidebar-secondary), 30%);
+        width: min(var(--pst-sidebar-secondary), 30%);
+    }
+}
