@@ -49,6 +49,9 @@ if(NOT rapids-cmake-url)
     else()
       set(rapids-cmake-value-to-clone "archive/refs/heads/${rapids-cmake-branch}.zip")
     endif()
+    # Only extend the URL constructed above, so that including this file again, or setting
+    # rapids-cmake-url, uses the URL as it is
+    string(APPEND rapids-cmake-url "${rapids-cmake-value-to-clone}")
   endif()
 endif()
 
@@ -62,7 +65,6 @@ if(rapids-cmake-fetch-via-git)
   message(STATUS "Fetching rapids-cmake from ${rapids-cmake-url}@${rapids-cmake-value-to-clone}")
 else()
   # ZIP archive (default, faster)
-  string(APPEND rapids-cmake-url "${rapids-cmake-value-to-clone}")
   FetchContent_Declare(rapids-cmake URL "${rapids-cmake-url}")
   message(STATUS "Fetching rapids-cmake from ${rapids-cmake-url}")
 endif()
